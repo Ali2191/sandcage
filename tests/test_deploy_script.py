@@ -6,6 +6,7 @@ falsely, and a destroy path that asks first. The script is the real file; the ho
 
 from __future__ import annotations
 
+import os
 import re
 import shutil
 import stat
