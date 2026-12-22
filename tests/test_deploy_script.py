@@ -261,6 +261,7 @@ def test_a_secret_file_that_others_can_read_is_refused(host: FakeHost, mode: int
     assert not host.env_file.exists()
 
 
+@pytest.mark.skipif(os.geteuid() == 0, reason="files made by root are allowed")
 def test_a_secret_file_owned_by_someone_else_is_refused(host: FakeHost) -> None:
     done = host.run(
         "--up",
